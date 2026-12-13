@@ -2,15 +2,19 @@
 
 Test builds · 13 December 2026
 
-Playtime displays AI usage limits on your computer. It keeps current readings in memory and saves your display preferences locally. It does not send your readings or account details to the developer, run advertising or analytics, or save a history of your usage.
+Playtime displays AI usage limits on your computer. It saves your display preferences locally. The Store edition for Mac can also cache the latest limits supplied by an optional client status line. It does not send your readings or account details to the developer, run advertising or analytics, or save a history of your usage.
 
 ## Mac App Store edition
 
-This edition reads only the usage files you choose. It checks them for changes every second. It has no network access and does not run provider clients or sign in to your accounts.
+The Mac App Store test build has no network access. It never signs in to your accounts or launches provider clients. External sources require your permission.
 
-Playtime reads up to 512 KiB from each file to find quota records. If you select a session log, that portion may also contain messages or other private text. The app extracts usage information for display and does not save a copy of the log. Choose a file containing only quota data when possible.
+**Selected files and Codex sessions.** Playtime saves read-only bookmarks on your Mac for the quota files and the Codex sessions folder you choose. It checks them every second. If you connect a folder, the grant covers its contents. Playtime looks for Codex rollout logs in dated subfolders and can read the last 512 KiB of each of up to eight recently modified logs per check. It uses only quota events. These portions of logs can include chat text. Playtime does not copy logs or keep a history of chat messages. For individual files, it reads up to 512 KiB each. Prefer reports containing only usage data.
 
-The app saves a read-only permission for each file in macOS preferences so it can reopen the file after a restart. To stop watching, expand **Usage files** and click the minus button beside the file. This removes the saved permission and leaves the original file unchanged.
+Expand **Sources** and click the minus button beside a source to remove its saved access. The original files stay in place.
+
+**Optional status lines.** If you configure a Claude Code or Antigravity status line, that client starts Playtime’s command when it has an update. The input can contain session details, file paths and account information. Playtime saves only the client type, a hashed profile identifier, the latest percentages and check and reset times in its local app container. For Antigravity the hash can include the client-supplied email address. Playtime does not save the original address or the full input.
+
+The app hides readings after three minutes or at reset. Cached values remain on disk until replaced or cleared. First remove the Playtime command from the client’s status line settings to stop updates. Then select **Clear readings** under **Sources**, or **Clear expired readings** on the empty dashboard. This clears all status line profiles.
 
 ## Direct Mac download and Windows editions
 
